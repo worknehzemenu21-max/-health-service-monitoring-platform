@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>የጤና አገልግሎት ቁጥጥር እና ሪፖርት መድረክ — Admin &amp; Zone Routing</title>
+  <title>የጤና አገልግሎት ቁጥጥር እና ሪፖርት መድረክ</title>
   <style>
     :root {
       --primary: #0f5c5c;
       --primary-dark: #093d3d;
       --primary-light: #e6f2f2;
-      --accent: #1d70b8;
       --bg: #f4f7f8;
       --card: #ffffff;
       --text: #1c2833;
@@ -154,7 +153,7 @@
       border-bottom: 1px solid #eef2f4;
     }
 
-    .qty-input { width: 110px !important; text-align: center; font-weight: 600; }
+    .qty-input { width: 115px !important; text-align: center; font-weight: 600; }
 
     .total-banner {
       background: var(--primary-light);
@@ -221,13 +220,43 @@
       color: var(--primary-dark);
     }
 
-    .other-row {
+    .pharmacy-item-card {
+      border: 1px solid #dde4e8;
+      background: #fafcfc;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .pharmacy-top-row {
       display: grid;
-      grid-template-columns: 1fr 120px auto;
+      grid-template-columns: 1fr 125px auto;
       gap: 8px;
-      margin-bottom: 8px;
       align-items: center;
     }
+
+    .med-suggest-box {
+      margin-top: 6px;
+      border: 1px solid #9ec5c5;
+      background: #ffffff;
+      border-radius: 7px;
+      max-height: 170px;
+      overflow-y: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    .med-suggest-option {
+      padding: 8px 11px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border-bottom: 1px solid #f0f3f5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .med-suggest-option:last-child { border-bottom: none; }
+    .med-suggest-option:hover { background: var(--primary-light); color: var(--primary-dark); font-weight: 600; }
 
     table {
       width: 100%;
@@ -272,6 +301,7 @@
 
     @media (max-width: 720px) {
       .stepper { grid-template-columns: repeat(2, 1fr); }
+      .pharmacy-top-row { grid-template-columns: 1fr 100px auto; }
     }
   </style>
 </head>
@@ -451,7 +481,10 @@
       <p class="section-sub">ወደ ግል መድኃኒት ቤት እና ወደ ግል ክሊኒክ የተላኩ ታካሚዎችን ዝርዝር ይመዝግቡ።</p>
 
       <div class="field-group">
-        <label>3.1 ወደ ግል መድኃኒት ቤት (Private Pharmacy) የተላከ ታካሚ ብዛት እና የጠፋ መድኃኒት</label>
+        <label>3.1 በሆስፒታሉ መድኃኒት አጥቶ ወደ ግል መድኃኒት ቤት (Private Pharmacy) የተላከ ታካሚ ብዛት እና የጠፋ መድኃኒት ዝርዝር</label>
+        <p style="font-size: 0.83rem; color: var(--muted); margin-bottom: 8px;">
+          የመድኃኒት ስም ማስገቢያ ላይ ፊደል ሲጽፉ በዚያ ፊደል የሚጀምሩ መድኃኒቶች በዝርዝር ይመጣሉ፤ ከፊት ለፊቱ ባዶ ቦክስ ላይ ብዛቱን ሲያስገቡ ከላይ ያለው ድምር ይደምራል።
+        </p>
         <div id="pharmacyRowsContainer"></div>
         <button type="button" class="btn-outline" style="margin-top: 8px;" onclick="addPharmacyRow()">+ የጠፋ መድኃኒት / ታካሚ ጨምር</button>
         <div class="total-banner">
@@ -463,7 +496,7 @@
       <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);" />
 
       <div class="field-group">
-        <label for="clinicReferralCount">3.2 በ Diagnostic tool፣ በመድኃኒት ወይም በሌላ እጥረት ወደ ግል ክሊኒክ የተላኩ ታካሚዎች ብዛት</label>
+        <label for="clinicReferralCount">3.2 ሕመሙ በሐኪም ታውቆ ነገር ግን በ Diagnostic tool፣ በመድኃኒት ወይም በሌላ ምክንያት ከሆስፒታሉ ባለመኖሩ ወደ ግል ክሊኒክ የተላኩ ታካሚዎች ብዛት</label>
         <input type="number" min="0" id="clinicReferralCount" class="qty-input" value="0" style="margin-top: 6px;" />
       </div>
 
@@ -498,7 +531,6 @@
       <h2 class="section-title">አስተዳደር፡ Username/Password መስጫ እና የዞን ኢሜይል ማስተሳሰሪያ</h2>
       <p class="section-sub">ኃላፊው ለተጠቃሚዎች Username እና Password የሚሰጥበት፣ እንዲሁም የዞን ጤና መምሪያ ኢሜይሎችን እና Google Apps Script መገናኛን የሚያስተካክልበት ክፍል።</p>
 
-      <!-- A. User Provisioning -->
       <div class="preview-section">
         <h4>ሀ. ለተጠቃሚ Username እና Password መፍጠር / መስጠት</h4>
         <div class="grid-4">
@@ -539,12 +571,8 @@
         </table>
       </div>
 
-      <!-- B. Zone to Email Mapping -->
       <div class="preview-section">
         <h4>ለ. የዞን ጤና መምሪያ ኢሜይል ማስተሳሰሪያ (Zone-to-Email Map)</h4>
-        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">
-          በእያንዳንዱ ዞን ስር ያሉ ሆስፒታሎች ሪፖርት ሲልኩ በቀጥታ ወደዚህ ኢሜይል እንዲሄድ ያስተሳስሩ።
-        </p>
         <div id="zoneEmailRows"></div>
         <div class="grid-3" style="margin-top: 10px;">
           <input type="text" id="addZoneName" placeholder="አዲስ ዞን ስም (ለምሳሌ፡ Waghimra)" />
@@ -553,12 +581,11 @@
         </div>
       </div>
 
-      <!-- C. Google Apps Script Endpoint -->
       <div class="preview-section">
-        <h4>ሐ. Google Apps Script Web App URL (ለቀጥታ ኢሜይል እና Sheet መዝገብ)</h4>
+        <h4>ሐ. Google Apps Script Web App URL</h4>
         <label for="appsScriptUrl">Apps Script Web App URL (ባዶ ከሆነ <code>mailto:</code> አገናኝ በራስ-ሰር ይከፈታል)</label>
         <input type="text" id="appsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec"
-          oninput="state.appsScriptUrl = this.value.trim(); persistState();" />
+          oninput="state.appsScriptUrl = this.value.trim(); saveState();" />
       </div>
 
       <div class="btn-row">
@@ -600,6 +627,7 @@
     ];
 
     const SIX_MONTHS_MS = 180 * 24 * 60 * 60 * 1000;
+    let activeSuggestionRow = null;
 
     let state = {
       loggedInUser: null,
@@ -628,12 +656,12 @@
       },
       medicines: {},
       otherMedicines: [],
-      pharmacyScarcity: [{ medName: "", count: 0 }],
-      scarcityBlocks: [{ diagnosticType: "", missingTool: "", sentFor: "" }]
+      pharmacyScarcity: [{ medName: "", count: "" }],
+      scarcityBlocks: [{ illness: "", missingTool: "", intervention: "" }]
     };
 
     function loadState() {
-      const raw = localStorage.getItem("hsmrp_v2_state");
+      const raw = localStorage.getItem("hsmrp_v3_state");
       if (raw) {
         try {
           const p = JSON.parse(raw);
@@ -642,14 +670,16 @@
             ...p,
             zoneEmails: { ...state.zoneEmails, ...(p.zoneEmails || {}) },
             users: Array.isArray(p.users) && p.users.length ? p.users : state.users,
-            biographic: { ...state.biographic, ...(p.biographic || {}) }
+            biographic: { ...state.biographic, ...(p.biographic || {}) },
+            pharmacyScarcity: Array.isArray(p.pharmacyScarcity) && p.pharmacyScarcity.length ? p.pharmacyScarcity : [{ medName: "", count: "" }],
+            scarcityBlocks: Array.isArray(p.scarcityBlocks) && p.scarcityBlocks.length ? p.scarcityBlocks : [{ illness: "", missingTool: "", intervention: "" }]
           };
         } catch (e) {}
       }
     }
 
     function saveState() {
-      localStorage.setItem("hsmrp_v2_state", JSON.stringify(state));
+      localStorage.setItem("hsmrp_v3_state", JSON.stringify(state));
     }
 
     function handleLogin() {
@@ -869,21 +899,79 @@
       return a + b;
     }
 
+    /* 3.1 Private Pharmacy with Starts-With Medicine Suggestions */
     function addPharmacyRow() {
-      state.pharmacyScarcity.push({ medName: "", count: 0 });
+      state.pharmacyScarcity.push({ medName: "", count: "" });
       saveState();
       renderPharmacyRows();
       calcPharmacyTotal();
     }
 
-    function renderPharmacyRows() {
-      document.getElementById("pharmacyRowsContainer").innerHTML = state.pharmacyScarcity.map((r, i) => `
-        <div class="other-row">
-          <input type="text" placeholder="የጠፋው መድኃኒት ስም" value="${r.medName}" oninput="state.pharmacyScarcity[${i}].medName = this.value; saveState();" />
-          <input type="number" min="0" placeholder="ታካሚ ብዛት" value="${r.count}" oninput="state.pharmacyScarcity[${i}].count = Math.max(0, Number(this.value)||0); saveState(); calcPharmacyTotal();" />
-          <button type="button" class="btn-danger" onclick="if(state.pharmacyScarcity.length>1){state.pharmacyScarcity.splice(${i},1); saveState(); renderPharmacyRows(); calcPharmacyTotal();}">✕</button>
+    function onPharmacyMedInput(idx, val) {
+      state.pharmacyScarcity[idx].medName = val;
+      activeSuggestionRow = idx;
+      saveState();
+      renderPharmacySuggestions(idx, val);
+    }
+
+    function selectPharmacySuggestion(idx, medName) {
+      state.pharmacyScarcity[idx].medName = medName;
+      activeSuggestionRow = null;
+      saveState();
+      renderPharmacyRows();
+      const qtyEl = document.getElementById("pharm-qty-" + idx);
+      if (qtyEl) qtyEl.focus();
+    }
+
+    function renderPharmacySuggestions(idx, query) {
+      const box = document.getElementById("pharm-suggest-" + idx);
+      if (!box) return;
+      const q = (query || "").trim().toLowerCase();
+      if (!q) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      const matches = MEDICINES.filter(m => m.toLowerCase().startsWith(q));
+      if (!matches.length) {
+        box.classList.remove("hidden");
+        box.innerHTML = `<div class="med-suggest-option" style="color:var(--muted);cursor:default;">በ "${query}" የሚጀምር መድኃኒት አልተገኘም (የራስዎን ስም መጻፍ ይችላሉ)</div>`;
+        return;
+      }
+      box.classList.remove("hidden");
+      box.innerHTML = matches.map(m => `
+        <div class="med-suggest-option" onclick="selectPharmacySuggestion(${idx}, decodeURIComponent('${encodeURIComponent(m)}'))">
+          <span>${m}</span>
+          <small style="color:var(--primary);">ምረጥ</small>
         </div>
       `).join("");
+    }
+
+    function renderPharmacyRows() {
+      document.getElementById("pharmacyRowsContainer").innerHTML = state.pharmacyScarcity.map((r, i) => {
+        const q = (r.medName || "").trim().toLowerCase();
+        const showBox = activeSuggestionRow === i && q.length > 0;
+        const matches = q ? MEDICINES.filter(m => m.toLowerCase().startsWith(q)) : [];
+        const suggestHtml = showBox
+          ? (matches.length
+              ? matches.map(m => `<div class="med-suggest-option" onclick="selectPharmacySuggestion(${i}, decodeURIComponent('${encodeURIComponent(m)}'))"><span>${m}</span><small style="color:var(--primary);">ምረጥ</small></div>`).join("")
+              : `<div class="med-suggest-option" style="color:var(--muted);cursor:default;">በ "${r.medName}" የሚጀምር መድኃኒት አልተገኘም</div>`)
+          : "";
+
+        return `
+          <div class="pharmacy-item-card">
+            <div class="pharmacy-top-row">
+              <input type="text" id="pharm-med-${i}" placeholder="የጠፋው መድኃኒት ስም (ፊደል ያስገቡ)" value="${r.medName || ""}"
+                onfocus="activeSuggestionRow = ${i}; renderPharmacySuggestions(${i}, this.value);"
+                oninput="onPharmacyMedInput(${i}, this.value)" />
+              <input type="number" min="0" id="pharm-qty-${i}" class="qty-input" placeholder="ታካሚ ብዛት" value="${r.count === "" || r.count === undefined ? "" : r.count}"
+                oninput="state.pharmacyScarcity[${i}].count = this.value === '' ? '' : Math.max(0, Number(this.value)||0); saveState(); calcPharmacyTotal();" />
+              <button type="button" class="btn-danger" onclick="if(state.pharmacyScarcity.length>1){state.pharmacyScarcity.splice(${i},1); activeSuggestionRow=null; saveState(); renderPharmacyRows(); calcPharmacyTotal();}">✕</button>
+            </div>
+            <div id="pharm-suggest-${i}" class="med-suggest-box ${showBox ? "" : "hidden"}">${suggestHtml}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     function calcPharmacyTotal() {
@@ -892,8 +980,9 @@
       return total;
     }
 
+    /* 3.2 Scarcity Blocks (+ Add More) with 3 Updated Questions */
     function addScarcityBlock() {
-      state.scarcityBlocks.push({ diagnosticType: "", missingTool: "", sentFor: "" });
+      state.scarcityBlocks.push({ illness: "", missingTool: "", intervention: "" });
       saveState();
       renderScarcityBlocks();
     }
@@ -902,20 +991,20 @@
       document.getElementById("scarcityBlocksContainer").innerHTML = state.scarcityBlocks.map((blk, i) => `
         <div class="scarcity-block">
           <div class="scarcity-block-header">
-            <span>የምርመራ / ክሊኒክ እጥረት ዝርዝር #${i + 1}</span>
+            <span>የእጥረት ዝርዝር #${i + 1}</span>
             ${state.scarcityBlocks.length > 1 ? `<button type="button" class="btn-danger" onclick="state.scarcityBlocks.splice(${i},1); saveState(); renderScarcityBlocks();">አስወግድ</button>` : ""}
           </div>
           <div class="field-group">
-            <label>ምን ዓይነት የምርመራ ዘርፍ / Diagnostic?</label>
-            <textarea oninput="state.scarcityBlocks[${i}].diagnosticType = this.value; saveState();">${blk.diagnosticType}</textarea>
+            <label>ህመሙ ምንድነው?</label>
+            <textarea oninput="state.scarcityBlocks[${i}].illness = this.value; saveState();" placeholder="የታካሚውን ህመም ይጻፉ...">${blk.illness || ""}</textarea>
           </div>
           <div class="field-group">
             <label>ምን ዓይነት የምርመራ መሣሪያ (Diagnosis tool) እና ሌሎች ግብዓቶች ጎደሉ?</label>
-            <textarea oninput="state.scarcityBlocks[${i}].missingTool = this.value; saveState();">${blk.missingTool}</textarea>
+            <textarea oninput="state.scarcityBlocks[${i}].missingTool = this.value; saveState();" placeholder="የጎደለውን መሣሪያ ወይም ግብዓት ይጻፉ...">${blk.missingTool || ""}</textarea>
           </div>
           <div class="field-group" style="margin-bottom:0;">
-            <label>ምን ለማሰራት ወደ ግል ክሊኒክ ተላከ?</label>
-            <textarea oninput="state.scarcityBlocks[${i}].sentFor = this.value; saveState();">${blk.sentFor}</textarea>
+            <label>ምን intervention ሊሰራ ነው?</label>
+            <textarea oninput="state.scarcityBlocks[${i}].intervention = this.value; saveState();" placeholder="ሊሰራ የሚገባውን intervention ይጻፉ...">${blk.intervention || ""}</textarea>
           </div>
         </div>
       `).join("");
@@ -949,7 +1038,7 @@
       document.getElementById("newUserPass").value = "";
       document.getElementById("newUserHospital").value = "";
       renderUsersTable();
-      alert(`ተጠቃሚ "${username}" በዞን "${zone}" ተቀምጧል። ለተጠቃሚው Username እና Password ማስረከብ ይችላሉ።`);
+      alert(`ተጠቃሚ "${username}" በዞን "${zone}" ተቀምጧል።`);
     }
 
     function toggleUserStatus(idx) {
@@ -1044,6 +1133,15 @@
       document.getElementById("reviewActions").classList.remove("hidden");
       const p = collectReportPayload();
 
+      const blocksHtml = p.scarcityBlocks.map((b, i) => `
+        <div style="padding:8px;background:#fff;border:1px solid #e5e7eb;border-radius:6px;margin-top:6px;">
+          <strong>ዝርዝር #${i + 1}:</strong>
+          <div>• ህመሙ ምንድነው? ${b.illness || "-"}</div>
+          <div>• የጎደለ መሣሪያ/ግብዓት: ${b.missingTool || "-"}</div>
+          <div>• ምን intervention ሊሰራ ነው? ${b.intervention || "-"}</div>
+        </div>
+      `).join("");
+
       document.getElementById("reviewContent").innerHTML = `
         <div class="preview-section">
           <h4>1. Biographic &amp; Zone Routing (ገጽ 1)</h4>
@@ -1061,8 +1159,8 @@
           <ul class="preview-list">
             <li><strong>ወደ Private Pharmacy ድምር፡</strong> <strong>${p.pharmacyTotal}</strong> ታካሚ</li>
             <li><strong>ወደ ግል ክሊኒክ የተላኩ ታካሚዎች፡</strong> <strong>${p.clinicReferralCount}</strong></li>
-            <li><strong>የምርመራ እጥረት ዝርዝሮች ብዛት፡</strong> <strong>${p.scarcityBlocks.length}</strong></li>
           </ul>
+          ${blocksHtml}
         </div>
       `;
     }
